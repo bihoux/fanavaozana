@@ -1,4 +1,7 @@
 node_modules
 dist
 .env
-.vercel
+.netlify
+.env.local
+.env.*.local
+supabase/seed_protected.sql

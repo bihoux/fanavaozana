@@ -11,7 +11,7 @@
 import { useEffect } from 'react'
 
 const SITE_NAME = 'Portfolio MHR'
-const BASE_URL = 'https://randriatsarafara-miandrisoa-hoby.vercel.app'
+const BASE_URL = 'https://hoby-randriatsarafara.netlify.app'
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`
 
 /**

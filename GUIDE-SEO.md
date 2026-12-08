@@ -1,7 +1,7 @@
 # 🚀 Guide SEO Complet — Portfolio MHR
-> Site : https://randriatsarafara-miandrisoa-hoby.vercel.app/  
+> Site : https://hoby-randriatsarafara.netlify.app/  
 > Stack : React + Vite + Vercel  
-> Mis à jour : Mai 2025
+> Mis à jour : Decembre 2026
 
 ---
 
@@ -13,7 +13,7 @@
 | `public/robots.txt` | `/public/robots.txt` | Instructions pour les robots d'indexation |
 | `public/sitemap.xml` | `/public/sitemap.xml` | Plan du site pour Google |
 | `public/site.webmanifest` | `/public/site.webmanifest` | Manifest PWA |
-| `public/googleb8dab59a93c0ae88.html` | `/public/googleb8dab59a93c0ae88.html` | ✅ Fichier de vérification Google Search Console |
+| `public/google46e6ed9967367215.html` | `/public/google46e6ed9967367215.html` | ✅ Fichier de vérification Google Search Console |
 | `vite.config.js` | `/vite.config.js` | Config Vite optimisée (build, performance) |
 | `vercel.json` | `/vercel.json` (racine) | Config Vercel (headers, cache, redirects) |
 | `src/hooks/useSEO.js` | `/src/hooks/useSEO.js` | Hook React pour SEO dynamique |
@@ -30,7 +30,7 @@ cp vercel.json ./vercel.json
 cp public/robots.txt ./public/robots.txt
 cp public/sitemap.xml ./public/sitemap.xml
 cp public/site.webmanifest ./public/site.webmanifest
-cp public/googleb8dab59a93c0ae88.html ./public/googleb8dab59a93c0ae88.html
+cp public/google46e6ed9967367215.html ./public/google46e6ed9967367215.html
 mkdir -p src/hooks
 cp src/hooks/useSEO.js ./src/hooks/useSEO.js
 ```
@@ -156,25 +156,25 @@ Créez `/public/og-image.png` de 1200×630px avec :
 1. Allez sur https://search.google.com/search-console/
 2. Cliquez **"Ajouter une propriété"**
 3. Choisissez **"Préfixe d'URL"** (plus simple pour Vercel)
-4. Saisissez : `https://randriatsarafara-miandrisoa-hoby.vercel.app/`
+4. Saisissez : `https://hoby-randriatsarafara.netlify.app/`
 
 ### 4.2 — Vérifier la propriété (3 méthodes, choisir 1)
 
 #### ✅ Méthode 1 — Fichier HTML (RECOMMANDÉ — déjà fait !)
-Le fichier `public/googleb8dab59a93c0ae88.html` est prêt.
+Le fichier `public/google46e6ed9967367215.html` est prêt.
 
 ```
 1. Copiez-le dans votre /public/
 2. Déployez sur Vercel (git push)
-3. Vérifiez que https://randriatsarafara-miandrisoa-hoby.vercel.app/googleb8dab59a93c0ae88.html
-   est accessible et affiche bien : "google-site-verification: googleb8dab59a93c0ae88.html"
+3. Vérifiez que https://hoby-randriatsarafara.netlify.app/google46e6ed9967367215.html
+   est accessible et affiche bien : "google-site-verification: google46e6ed9967367215.html"
 4. Dans GSC → cliquez "Vérifier"
 ```
 
 #### Méthode 2 — Balise meta (déjà dans index.html)
 La balise suivante est déjà ajoutée dans `index.html` :
 ```html
-<meta name="google-site-verification" content="b8dab59a93c0ae88" />
+<meta name="google-site-verification" content="46e6ed9967367215" />
 ```
 → Déployez et cliquez "Vérifier" dans GSC.
 
@@ -182,7 +182,7 @@ La balise suivante est déjà ajoutée dans `index.html` :
 ```
 Nom d'hôte : @
 Type : TXT
-Valeur : google-site-verification=b8dab59a93c0ae88
+Valeur : google-site-verification=46e6ed9967367215
 ```
 
 ### 4.3 — Soumettre le sitemap
@@ -208,7 +208,7 @@ Après vérification :
 ```bash
 # Lighthouse en ligne de commande
 npm install -g lighthouse
-lighthouse https://randriatsarafara-miandrisoa-hoby.vercel.app/ --view
+lighthouse https://hoby-randriatsarafara.netlify.app/ --view
 
 # Ou via Chrome DevTools → Lighthouse → Analyser
 ```
@@ -324,7 +324,7 @@ img, video {
 
 ### Technique
 - [ ] `index.html` mis à jour avec toutes les balises meta
-- [ ] `public/googleb8dab59a93c0ae88.html` copié dans `/public/`
+- [ ] `public/google46e6ed9967367215.html` copié dans `/public/`
 - [ ] `public/robots.txt` en place
 - [ ] `public/sitemap.xml` en place  
 - [ ] `public/site.webmanifest` en place
@@ -333,7 +333,7 @@ img, video {
 
 ### Images
 - [ ] `/public/og-image.png` créée (1200×630px)
-- [ ] `/public/favicon.svg` présent
+- [ ] `/public/favicon.webp` présent //favicon.svg
 - [ ] Toutes les images `<img>` ont un attribut `alt`
 - [ ] Images converties en `.webp` quand possible
 

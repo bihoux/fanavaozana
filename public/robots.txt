@@ -1,5 +1,5 @@
-# robots.txt — https://randriatsarafara-miandrisoa-hoby.vercel.app/
-# Mis à jour : 2025-05
+# robots.txt — https://hoby-randriatsarafara.netlify.app/
+# Mis à jour : 2026-12
 
 # Autoriser tous les robots sur tout le site
 User-agent: *
@@ -7,8 +7,8 @@ Allow: /
 
 # Bloquer les fichiers techniques inutiles pour le SEO
 Disallow: /src/
-Disallow: /.vercel/
+Disallow: /.netlify/
 Disallow: /node_modules/
 
 # Sitemap XML
-Sitemap: https://randriatsarafara-miandrisoa-hoby.vercel.app/sitemap.xml
+Sitemap: https://hoby-randriatsarafara.netlify.app/sitemap.xml

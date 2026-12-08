@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { AccessProvider } from "./auth/AccessContext.jsx";
+import ProtectedNotice from "./components/ProtectedNotice.jsx";
 
 const FONT_URL =
   "https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap";
@@ -8,7 +10,7 @@ const IMG = {
   logo:      "/images/logo.webp",
   heroPhoto: "/images/moi-tech.webp",
   teaching:  "/images/moi-teaching.webp",
-  favicon:  "/images/favicon.webp",
+  favicon:  "/images/favicon.webp",//favicon.svg
   logos: {
     city:  "/images/logos/logo-city.webp",
     edmi:  "/images/logos/logo-edmi.webp",
@@ -46,7 +48,7 @@ const C = {
   fr: {
     nav: ["À propos","Compétences","Projets","Expérience","Enseignement","Formation","Publications","Certifications","Contact"],
     navIds: ["about","skills","projects","experience","teaching","education","publications","certifications","contact"],
-    hero: { tag:"// ingénieur IA · doctorant · enseignant · full stack", greeting:"Bonjour, je suis", name:"Miandrisoa Hoby", sur:"RANDRIATSARAFARA", title:"Ingénieur IA & Doctorant en Informatique", sub:"Spécialisé en vision par ordinateur, je transforme des problèmes complexes en solutions intelligentes — alliant recherche avancée, enseignement universitaire et ingénierie logicielle.", cta1:"Voir mes projets", cta2:"Me contacter", location:"Fianarantsoa / Antananarivo", brand:"CapriAI · Bi'hOuX" },
+    hero: { tag:"// ingénieur IA · doctorant · enseignant · full stack · consultant dev/SEO", greeting:"Bonjour, je suis", name:"Miandrisoa Hoby", sur:"RANDRIATSARAFARA", title:"Ingénieur IA & Doctorant en Informatique", sub:"Spécialisé en vision par ordinateur, je transforme des problèmes complexes en solutions intelligentes — alliant recherche avancée, enseignement universitaire et ingénierie logicielle.", cta1:"Voir mes projets", cta2:"Me contacter", location:"Fianarantsoa / Antananarivo", brand:"CapriAI · Bi'hOuX" },
     about: { title:"À propos", text:"Doctorant à l'École Doctorale de Modélisation Informatique (EDMI) de l'Université de Fianarantsoa. Ingénieur en informatique spécialisé en traitement d'images et vision par ordinateur. Enseignant universitaire et développeur full stack, principalement en Java, tout en restant ouvert à d'autres langages et technologies.", recent:"Parcours & activités récentes", items:["Doctorant — EDMI, Université de Fianarantsoa","Master 2 Recherche (ENI) — 2024","Licence professionnelle (ENI) — 2021","Stage majeur : Reconnaissance en temps réel des billets malagasy (GloreIA-LIMAD)"], stats:[{v:"5+",l:"Ans d'expérience"},{v:"3",l:"Langues parlées"},{v:"15+",l:"Technologies"},{v:"2027",l:"Fin de thèse"}], langs:["🇲🇬 Malgache","🇫🇷 Français","🇺🇸 Anglais"], interests:["Voyages","Taekwondo","Basketball","Natation","Lecture","Échecs","Jeux vidéo"], langLabel:"Langues", interestsLabel:"Centres d'intérêt", inActionLabel:"En action" },
     skills: { title:"Compétences", sub:"Compétences techniques et outils fréquemment utilisés", progLang:"Langages de programmation" },
     projects: { title:"Projets & Réalisations", sub:"Sélection de projets académiques, de recherche et professionnels" },
@@ -62,7 +64,7 @@ const C = {
   en: {
     nav: ["About","Skills","Projects","Experience","Teaching","Education","Publications","Certifications","Contact"],
     navIds: ["about","skills","projects","experience","teaching","education","publications","certifications","contact"],
-    hero: { tag:"// AI engineer · PhD candidate · lecturer · full-stack dev", greeting:"Hello, I'm", name:"Miandrisoa Hoby", sur:"RANDRIATSARAFARA", title:"AI Engineer & PhD Researcher in CS", sub:"Specializing in computer vision, I transform complex problems into intelligent solutions — combining advanced research, university teaching, and software engineering.", cta1:"View my projects", cta2:"Contact me", location:"Fianarantsoa / Antananarivo", brand:"CapriAI · Bi'hOuX" },
+    hero: { tag:"// AI engineer · PhD candidate · lecturer · full-stack dev · SEO & Web Development Consultant", greeting:"Hello, I'm", name:"Miandrisoa Hoby", sur:"RANDRIATSARAFARA", title:"AI Engineer & PhD Researcher in CS", sub:"Specializing in computer vision, I transform complex problems into intelligent solutions — combining advanced research, university teaching, and software engineering.", cta1:"View my projects", cta2:"Contact me", location:"Fianarantsoa / Antananarivo", brand:"CapriAI · Bi'hOuX" },
     about: { title:"About", text:"PhD candidate at the Doctoral School of Computer Modeling (EDMI), University of Fianarantsoa. Computer science engineer specializing in image processing and computer vision. University lecturer and full-stack developer, primarily in Java, open to other languages and technologies.", recent:"Background & recent activities", items:["PhD candidate — EDMI, University of Fianarantsoa","Master 2 Research (ENI) — 2024","Professional Bachelor's (ENI) — 2021","Major internship: Real-time recognition of Malagasy banknotes (GloreIA-LIMAD)"], stats:[{v:"5+",l:"Years of experience"},{v:"3",l:"Languages spoken"},{v:"15+",l:"Technologies"},{v:"2027",l:"PhD completion"}], langs: ["🇲🇬 Malagasy", "🇫🇷 French", "🇺🇸 English"], interests:["Travel","Taekwondo","Basketball","Swimming","Reading","Chess","Video games"], langLabel:"Languages", interestsLabel:"Interests", inActionLabel:"In action" },
     skills: { title:"Skills", sub:"Technical skills and tools frequently used", progLang:"Programming languages" },
     projects: { title:"Projects & Achievements", sub:"Selection of academic, research, and professional projects" },
@@ -89,15 +91,32 @@ const PROG_LANGS = ["Python","Java","C / C++","JavaScript","PHP","HTML / CSS","J
 
 const PROJECTS = [
   { title:{fr:"Reconnaissance en temps réel des billets malagasy",en:"Real-time Recognition of Malagasy Banknotes"}, type:{fr:"Recherche / Thèse",en:"Research / PhD"}, color:"#00C8FF", icon:"🔬", desc:{fr:"Détection et classification en temps réel sur mobile avec YOLOv8 — collecte, entraînement et déploiement Android.",en:"Real-time detection and classification on mobile using YOLOv8 — data collection, training, and Android deployment."}, tags:["Python","YOLOv8","OpenCV","C++","Java","Android Studio"] },
-  { title:{fr:"Plateforme nationale PNCTDC",en:"PNCTDC National Platform"}, type:{fr:"Projet gouvernemental",en:"Government project"}, color:"#8B5CF6", icon:"🏛️", desc:{fr:"Collecte, validation et analyse de données citoyennes — React.js, Spring Boot, Keycloak, PostgreSQL.",en:"Citizen data collection, validation and analysis — React.js, Spring Boot, Keycloak, PostgreSQL."}, tags:["React.js","Spring Boot","Keycloak","PostgreSQL","Git"] },
+  { title:{fr:"Plateforme nationale PNCTDC",en:"PNCTDC National Platform"}, type:{fr:"Projet gouvernemental",en:"Government project"}, color:"#8B5CF6", icon:"🏛️", desc:{fr:"Plateforme gouvernementale — les détails de ma contribution sont confidentiels.",en:"Government platform — details of my contribution are confidential."}, tags:[] },
   { title:{fr:"Data Warehouse & Business Intelligence",en:"Data Warehouse & Business Intelligence"}, type:{fr:"Projet scolaire",en:"Academic"}, color:"#10B981", icon:"📊", desc:{fr:"Intégration Jitterbit, modélisation et tableaux de bord Power BI.",en:"Jitterbit data integration, modeling and Power BI dashboards."}, tags:["Jitterbit","Power BI","Data Warehouse","BI"] },
   { title:{fr:"Applications de gestion Java SE",en:"Java SE Management Apps"}, type:{fr:"Stage / Pratique",en:"Internship"}, color:"#F59E0B", icon:"💼", desc:{fr:"Conception et déploiement d'applications de gestion de stock avec Java Swing, JavaFX et MySQL.",en:"Design and deployment of stock management apps using Java Swing, JavaFX and MySQL."}, tags:["Java Swing","JavaFX","MySQL","NetBeans","Launch4j"] },
   { title:{fr:"Projets Web & Divers",en:"Web & Miscellaneous Projects"}, type:{fr:"Académique",en:"Academic"}, color:"#EF4444", icon:"🌐", desc:{fr:"Projets Java (Socket, JEE, Hibernate), Vue.js, Node.js, Django, PHP, C#, VB.NET et R.",en:"Java (Socket, JEE, Hibernate), Vue.js, Node.js, Django, PHP, C#, VB.NET and R projects."}, tags:["Vue.js","Node.js","Django","JEE","Hibernate","C#","R"] },
 ];
 
+// Une expérience avec `protected: true` n'a PAS de `desc` ici : ses missions sont
+// stockées côté serveur (Supabase) et ne sont jamais embarquées dans le bundle.
 const EXPERIENCES = [
-  { title:{fr:"Développeur Full Stack",en:"Full Stack Developer"}, company:"PNCTDC — Projet Gouvernemental", location:"Antananarivo, Madagascar", period:{fr:"Depuis avril 2026",en:"Since April 2026"}, color:"#00C8FF",
-    desc:{fr:["Front-end React.js — interfaces, formulaires dynamiques, tableaux de bord","Back-end Spring Boot — API REST, workflows de validation multi-niveaux","Keycloak — authentification SSO et gestion des rôles","Base de données PostgreSQL — modélisation et gestion","Collecte multi-source : formulaires, PDF, audio","Architecture scalable, sécurisée et modulaire — Git"],en:["Frontend React.js — UI, dynamic forms, dashboards","Backend Spring Boot — REST API, multi-level validation workflows","Keycloak integration for SSO authentication and role management","Database modeling and management with PostgreSQL","Multi-source data collection: forms, PDF, audio","Scalable, secure, modular architecture — Git"]},
+  { id:"cmil", protected:true, title:{fr:"Conseiller Technique",en:"Technical Advisor"}, company:"CMIL", location:"Antananarivo, Madagascar", period:{fr:"Depuis Novembre 2026",en:"Since November 2026"}, color:"#00ffdd",
+    tags:["Data Protection","Privacy","Digital Governance","Regulatory Compliance"] },
+  { title:{fr:"Consultant dev",en:"Full-Stack Development Consultant"}, company:"ISALOSYS", location:"Antananarivo, Madagascar", period:{fr:"Depuis Mars 2026",en:"Since March 2026"}, color:"#e100ff",
+    desc:{
+  fr:[
+    "Consultant en développement Full-Stack et SEO",
+    "Applications web, référencement naturel, optimisation des performances",
+    "Développement Full-Stack, architecture web, SEO technique et stratégie digitale"
+  ],
+  en:[
+    "Full-Stack Development & SEO Consultant",
+    "Web applications, search engine optimization, performance optimization",
+    "Full-stack development, web architecture, technical SEO, and digital strategy"
+  ]
+},
+    tags:["Full-Stack","SEO","Java","JavaScript"] },
+  { id:"pnctdc", protected:true, title:{fr:"Développeur Full Stack",en:"Full Stack Developer"}, company:"PNCTDC — Projet Gouvernemental", location:"Antananarivo, Madagascar", period:{fr:"Depuis avril 2026",en:"Since April 2026"}, color:"#00C8FF",
     tags:["React.js","Spring Boot","Keycloak","PostgreSQL","Git"] },
   { title:{fr:"Chercheur / Auteur",en:"Researcher / Author"}, company:"EDMI / LIMAD / GloreIA", location:"Fianarantsoa, Madagascar", period:{fr:"Depuis 2024",en:"Since 2024"}, color:"#8B5CF6", logos:["edmi","glore","limad"],
     desc:{fr:["Article scientifique : reconnaissance en temps réel des billets malgaches (Ariary)","YOLOv8, Python, Vision par ordinateur, Mobile AI (Java, C++)","Collecte de données, entraînement, déploiement Android"],en:["Scientific article on real-time recognition of Malagasy banknotes (Ariary)","YOLOv8, Python, Computer Vision, Mobile AI (Java, C++)","Data collection, model training, Android deployment"]},
@@ -302,7 +321,7 @@ function Hero({ lang }) {
           <div style={{ ...a(600), display:"flex", gap:"1.4rem", flexWrap:"wrap", alignItems:"center" }}>
             {[
               { Icon:IconLocation, text:h.location, color:"#EF4444" },
-              { Icon:IconEmail,    text:"miandriasoahobyr@gmail.com", href:"mailto:miandriasoahobyr@gmail.com", color:"#00C8FF" },
+              { Icon:IconEmail,    text:"miandrisoahobyr@gmail.com", href:"mailto:miandrisoahobyr@gmail.com", color:"#00C8FF" },
               { Icon:IconGitHub,   text:"github.com/bihoux", href:"https://github.com/bihoux", color:"#8B5CF6" },
               { Icon:IconLinkedIn, text:"LinkedIn", href:"https://linkedin.com/in/hoby-ai-computer-vision", color:"#0EA5E9" },
             ].map((item,i)=>item.href?(
@@ -479,9 +498,11 @@ function ExpCard({ exp, lang }) {
         </div>
         <span style={{ background:`${exp.color}12`, border:`1px solid ${exp.color}35`, color:exp.color, padding:"4px 14px", borderRadius:999, fontSize:"0.71rem", fontFamily:"'JetBrains Mono',monospace", whiteSpace:"nowrap" }}>{tr(exp.period,lang)}</span>
       </div>
-      <ul style={{ marginBottom:"1rem", listStyle:"none", padding:0, display:"flex", flexDirection:"column", gap:"0.35rem" }}>
-        {tr(exp.desc,lang).map((item,i)=><li key={i} style={{ color:"var(--muted)", fontSize:"0.83rem", lineHeight:1.65, paddingLeft:"0.75rem", borderLeft:`2px solid ${exp.color}40` }}>{item}</li>)}
-      </ul>
+      {exp.protected ? <ProtectedNotice exp={exp} lang={lang}/> : (
+        <ul style={{ marginBottom:"1rem", listStyle:"none", padding:0, display:"flex", flexDirection:"column", gap:"0.35rem" }}>
+          {tr(exp.desc,lang).map((item,i)=><li key={i} style={{ color:"var(--muted)", fontSize:"0.83rem", lineHeight:1.65, paddingLeft:"0.75rem", borderLeft:`2px solid ${exp.color}40` }}>{item}</li>)}
+        </ul>
+      )}
       <div style={{ display:"flex", flexWrap:"wrap", gap:"0.4rem" }}>{exp.tags.map((t,i)=><Badge key={i} text={t} color={exp.color}/>)}</div>
     </div>
   );
@@ -647,12 +668,12 @@ function Contact({ lang }) {
   const [sent,setSent] = useState(false);
   const handleSubmit = () => {
     if (!form.name || !form.email || !form.message) return;
-    window.location.href = `mailto:miandriasoahobyr@gmail.com?subject=${encodeURIComponent(form.subject||"Contact Portfolio")}&body=${encodeURIComponent(`Nom: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`;
+    window.location.href = `mailto:miandrisoahobyr@gmail.com?subject=${encodeURIComponent(form.subject||"Contact Portfolio")}&body=${encodeURIComponent(`Nom: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`;
     setSent(true); setTimeout(()=>setSent(false),3000);
   };
   const waUrl = `https://wa.me/261346276386?text=${encodeURIComponent("Bonjour Hoby, je vous contacte depuis votre portfolio.")}`;
   const CONTACTS = [
-    { Icon:IconEmail,    label:"Email",    value:"miandriasoahobyr@gmail.com", href:"mailto:miandriasoahobyr@gmail.com",               color:"#00C8FF", bg:"rgba(0,200,255,0.08)" },
+    { Icon:IconEmail,    label:"Email",    value:"miandrisoahobyr@gmail.com", href:"mailto:miandrisoahobyr@gmail.com",               color:"#00C8FF", bg:"rgba(0,200,255,0.08)" },
     { Icon:IconWhatsApp, label:"WhatsApp", value:"+261 34 62 763 86",          href:waUrl,                                             color:"#10B981", bg:"rgba(16,185,129,0.08)" },
     { Icon:IconGitHub,   label:"GitHub",   value:"github.com/bihoux",          href:"https://github.com/bihoux",                      color:"#8B5CF6", bg:"rgba(139,92,246,0.08)" },
     { Icon:IconLinkedIn, label:"LinkedIn", value:"hoby-ai-computer-vision",    href:"https://linkedin.com/in/hoby-ai-computer-vision", color:"#0EA5E9", bg:"rgba(14,165,233,0.08)" },
@@ -718,7 +739,7 @@ function Footer({ lang }) {
     { Icon:IconGitHub,   href:"https://github.com/bihoux",                         label:"GitHub",   color:"#8B5CF6" },
     { Icon:IconLinkedIn, href:"https://linkedin.com/in/hoby-ai-computer-vision",   label:"LinkedIn", color:"#0EA5E9" },
     { Icon:IconWhatsApp, href:`https://wa.me/261346276386`,                        label:"WhatsApp", color:"#10B981" },
-    { Icon:IconEmail,    href:"mailto:miandriasoahobyr@gmail.com",                 label:"Email",    color:"#00C8FF" },
+    { Icon:IconEmail,    href:"mailto:miandrisoahobyr@gmail.com",                 label:"Email",    color:"#00C8FF" },
   ];
   return (
     <footer style={{ padding:"2rem clamp(1rem,4vw,3rem)", borderTop:"1px solid var(--brd)", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:"1.2rem" }}>
@@ -763,11 +784,25 @@ export default function Portfolio() {
         @keyframes gs{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
         @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
         @keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+        @keyframes paFade{from{opacity:0}to{opacity:1}}
+        @keyframes paBlurIn{from{opacity:0;filter:blur(10px);transform:translateY(10px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+        @keyframes paSlide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes paPop{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+        @keyframes paShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+        .pa-fade{animation:paFade .5s ease both}
+        .pa-blur{animation:paBlurIn .7s cubic-bezier(.2,.7,.2,1) both}
+        .pa-slide{animation:paSlide .5s ease both}
+        .pa-pop{animation:paPop .45s cubic-bezier(.2,.8,.2,1) both}
+        .pa-shimmer{background:linear-gradient(90deg,var(--brd),var(--surface2),var(--brd));background-size:200% 100%;animation:paShimmer 1.4s linear infinite}
+        .pa-input:focus{border-color:var(--accent)!important;outline:none}
+        .pa-focus:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+        @media(prefers-reduced-motion:reduce){.pa-fade,.pa-blur,.pa-slide,.pa-pop,.pa-shimmer{animation:none!important}}
         @media(max-width:1024px){.hero-grid{grid-template-columns:1fr!important;text-align:center}.hero-grid>div:last-child{order:-1;display:flex;flex-direction:column;align-items:center}.hero-grid>div:first-child>div:last-child{justify-content:center}}
         @media(max-width:900px){.desk-nav{display:none!important}.burger{display:flex!important}}
         @media(max-width:680px){.two-col{grid-template-columns:1fr!important}}
         @media(max-width:480px){section{padding-left:1rem!important;padding-right:1rem!important}}
       `}</style>
+      <AccessProvider lang={lang}>
       <Navbar dark={dark} setDark={setDark} lang={lang} setLang={setLang}/>
       <Hero lang={lang}/>
       <About lang={lang}/>
@@ -780,6 +815,7 @@ export default function Portfolio() {
       <Certifications lang={lang}/>
       <Contact lang={lang}/>
       <Footer lang={lang}/>
+      </AccessProvider>
     </div>
   );
 }
