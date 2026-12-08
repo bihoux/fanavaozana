@@ -3,12 +3,12 @@
 # ═══════════════════════════════════════════════════════════
 
 [build]
-  command   = "npm run build"
+  command   = "npm ci --include=dev && npm run build"
   publish   = "dist"
   functions = "netlify/functions"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
   # Ces deux valeurs sont publiques par conception (clé "anon" Supabase,
   # protégée par RLS) : on évite que le scanner de secrets Netlify ne
   # fasse échouer le build en les trouvant dans le bundle.
